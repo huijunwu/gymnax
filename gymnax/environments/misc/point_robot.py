@@ -61,7 +61,8 @@ class PointRobot(environment.Environment[EnvState, EnvParams]):
             key, params.circle_radius, params.center_init
         )
         # Sample/set new initial position if goal was reached
-        new_pos = jax.lax.select(goal_reached, sampled_pos, pos)
+        # new_pos = jax.lax.select(goal_reached, sampled_pos, pos)
+        new_pos = pos
         state = EnvState(
             last_action=action,
             last_reward=reward,
